@@ -231,7 +231,7 @@ export default async function HomePage({
                       Contractor Money
                     </span>
                     <span className="font-label text-xs text-ink-3">
-                      165 users
+                      jobs + invoices
                     </span>
                   </div>
                   <div className="flex items-center gap-2.5 border-2 border-ink bg-paper px-3 py-2.5">
