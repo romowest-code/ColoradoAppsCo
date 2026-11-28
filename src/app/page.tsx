@@ -100,7 +100,7 @@ export default async function HomePage({
 
             <div className="flex flex-wrap gap-3.5 items-center">
               <Btn href="/15-hour-checklist">▶ START WITH THE FREE CHECKLIST</Btn>
-              <Btn href="/#learn" variant="paper">
+              <Btn href="https://www.youtube.com/@AIforRestofUswithMike" variant="paper" external>
                 WATCH THIS WEEK&apos;S VIDEO
               </Btn>
             </div>
