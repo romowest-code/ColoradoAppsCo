@@ -17,13 +17,14 @@ import {
 export const metadata: Metadata = {
   title: "The App Lab — MRod",
   description:
-    "Everything I build, in public. Contractor Money, The Income Stack, and the experiments that haven't earned a name yet — with what each one saves printed on the box.",
+    "Everything I build, in public. Contractor Money, The Income Stack, Money Miles and whatever comes next — with what each one saves printed on the box.",
 };
 
 const FILTERS = [
   { label: "ALL", dot: null },
   { label: "LIVE", dot: "bg-live" },
   { label: "BETA", dot: "bg-orange" },
+  { label: "IDEA", dot: "bg-idea" },
 ] as const;
 
 export default function AppLabPage() {
@@ -224,6 +225,49 @@ export default function AppLabPage() {
                     className="w-full h-auto"
                   />
                 </a>
+              </div>
+            </div>
+          </article>
+          {/* Money Miles (next experiment) */}
+          <article className="border-2 border-dashed border-ink bg-paper-2">
+            <div className="px-5 py-3 border-b-2 border-dashed border-ink flex flex-wrap gap-3 items-center">
+              <Chip status="IDEA" />
+              <span className="font-label text-xs tracking-[0.1em] text-ink-2 grow">
+                MONEY-MILES
+              </span>
+              <span className="font-label text-xs tracking-[0.1em] text-ink-3">
+                NEXT EXPERIMENT — BUILDING INTO CONTRACTOR MONEY
+              </span>
+            </div>
+            <div className="p-7">
+              <h2 className="font-head text-[32px] font-extrabold tracking-[-0.03em] mb-3">
+                Money Miles
+              </h2>
+              <p className="text-[17px] leading-[1.6] text-ink-5 max-w-[40em] mb-5">
+                A mileage log that already knows where you went and why. Most
+                mileage apps make you tag every drive after the fact. Money
+                Miles lives inside Contractor Money, on the same phone you use
+                for estimates, invoices, the schedule, to-do lists and
+                material lists, so every trip lines up with the job it was
+                for. At tax time it hands you a mileage report ready for the
+                IRS.
+              </p>
+              <div className="border-2 border-ink bg-paper px-4.5 py-4 mb-5">
+                <div className="font-label text-[11px] tracking-[0.12em] text-ink-3 mb-3">
+                  WHAT IT WILL DO
+                </div>
+                <ul className="flex flex-col gap-2 text-[15px] leading-[1.5] text-ink-5 list-none">
+                  <li>→ Match each drive to the scheduled job, visit or supply run</li>
+                  <li>→ Separate business miles from personal ones</li>
+                  <li>→ Build an IRS-ready mileage log: date, purpose, destination, miles</li>
+                  <li>→ Plug into other apps that track jobs, not just Contractor Money</li>
+                </ul>
+              </div>
+              <div className="flex flex-wrap gap-3.5 items-center">
+                <Btn href="https://c-money.app" external>
+                  SEE CONTRACTOR MONEY
+                </Btn>
+                <TextLink href="/#newsletter">GET THE BUILD VIDEOS →</TextLink>
               </div>
             </div>
           </article>

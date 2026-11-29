@@ -225,7 +225,7 @@ export default async function HomePage({
                   The App Lab
                 </h3>
                 <div className="flex flex-col gap-2">
-                  <div className="flex items-center gap-2.5 border-2 border-ink bg-paper px-3 py-2.5">
+                  <a href="https://c-money.app" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 border-2 border-ink bg-paper px-3 py-2.5 hover:bg-paper-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange">
                     <Chip status="LIVE" />
                     <span className="text-sm font-medium grow">
                       Contractor Money
@@ -233,8 +233,8 @@ export default async function HomePage({
                     <span className="font-label text-xs text-ink-3">
                       jobs + invoices
                     </span>
-                  </div>
-                  <div className="flex items-center gap-2.5 border-2 border-ink bg-paper px-3 py-2.5">
+                  </a>
+                  <a href="https://instack.app" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 border-2 border-ink bg-paper px-3 py-2.5 hover:bg-paper-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange">
                     <Chip status="BETA" />
                     <span className="text-sm font-medium grow">
                       The Income Stack
@@ -242,14 +242,14 @@ export default async function HomePage({
                     <span className="font-label text-xs text-ink-3">
                       retirement
                     </span>
-                  </div>
+                  </a>
                   <div className="flex items-center gap-2.5 border-2 border-dashed border-rule-dashed bg-paper px-3 py-2.5">
                     <Chip status="IDEA" />
                     <span className="text-sm font-medium grow">
-                      [NEXT EXPERIMENT]
+                      Money Miles
                     </span>
                     <span className="font-label text-xs text-ink-3">
-                      voting open
+                      IRS mileage log
                     </span>
                   </div>
                 </div>
