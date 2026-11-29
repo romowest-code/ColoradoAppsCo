@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drop Dropbox</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+  :root { --paper:#ede3d1; --paper2:#f7f1e4; --ink:#1a1a17; --ink3:#57514a; --rule:#d6c9b2; --rust:#a33e17; --rustlit:#e8824b; --live:#1f6b55; --idea:#5b4aa8; --term:#16150f;
+          --display:"Archivo", system-ui, sans-serif; --mono:"IBM Plex Mono", ui-monospace, monospace; }
+  @page { size: 1080px 1350px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #777; font-family: var(--display); color: var(--ink); }
+  .sheet { width: 1080px; height: 1350px; background: var(--paper); position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 56px 64px 48px; page-break-after: always; margin: 0 auto 40px; }
+  @media print { body { background: none; } .sheet { margin: 0; } }
+
+  .top { display: flex; align-items: center; gap: 14px; font: 600 20px var(--mono); letter-spacing: .14em; }
+  .top .sq { width: 26px; height: 26px; background: var(--rust); border: 3px solid var(--ink); }
+  .top .grow { flex: 1; }
+  .top .pg { color: var(--ink3); }
+  .rule { height: 3px; background: var(--ink); margin: 22px 0 0; }
+
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; border-top: 3px solid var(--ink); padding-top: 18px; font: 600 19px var(--mono); letter-spacing: .1em; }
+  .foot .swipe { background: var(--ink); color: var(--paper); padding: 10px 16px; }
+
+  /* ---------- sheet 1: the hook */
+  .kicker { margin-top: 32px; display: inline-flex; align-self: flex-start; font: 600 21px var(--mono); letter-spacing: .14em; border: 3px solid var(--ink); padding: 10px 16px; background: var(--paper2); }
+  .kicker b { color: var(--rust); }
+  h1 { margin-top: 24px; font-weight: 900; font-size: 112px; line-height: .9; letter-spacing: -.05em; }
+  h1 .hl { display: inline-block; background: var(--rust); color: #fff; padding: 0 18px 10px; margin-top: 10px; box-shadow: 10px 10px 0 var(--ink); }
+  .hero { margin-top: 34px; display: grid; grid-template-columns: 1fr 380px; gap: 36px; align-items: stretch; }
+  .flow { display: flex; flex-direction: column; gap: 18px; }
+  .app { display: flex; align-items: center; justify-content: space-between; border: 3px solid var(--ink); background: var(--paper2); padding: 18px 22px; font-weight: 800; font-size: 40px; letter-spacing: -.02em; box-shadow: 7px 7px 0 var(--ink); }
+  .app small { font: 600 18px var(--mono); letter-spacing: .1em; color: var(--ink3); }
+  .app.out { text-decoration: line-through; text-decoration-thickness: 5px; text-decoration-color: var(--rust); color: var(--ink3); }
+  .app.out small { text-decoration: none; color: var(--rust); }
+  .app.in { background: var(--ink); color: var(--paper); box-shadow: 7px 7px 0 var(--live); }
+  .app.in small { color: #9fd3bf; }
+  .arrow { font: 600 22px var(--mono); letter-spacing: .1em; color: var(--rust); padding-left: 6px; }
+  .say { font-size: 27px; line-height: 1.38; margin-top: 8px; }
+  .say b { background: linear-gradient(transparent 58%, rgba(232,130,75,.45) 58%); }
+  .photo { position: relative; border: 3px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); background: #ccc; overflow: hidden; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 0% 0%; display: block; }
+  .photo .name { position: absolute; left: 0; right: 0; bottom: 0; background: var(--ink); color: var(--paper); padding: 12px 16px; }
+  .photo .name b { display: block; font-size: 26px; letter-spacing: -.01em; }
+  .photo .name span { font: 600 15px var(--mono); letter-spacing: .1em; color: var(--rustlit); }
+  .stats { margin-top: 34px; display: grid; grid-template-columns: repeat(3, 1fr); border: 3px solid var(--ink); background: var(--paper2); }
+  .stats div { padding: 20px 22px; border-left: 3px solid var(--ink); }
+  .stats div:first-child { border-left: 0; }
+  .stats b { display: block; font-weight: 900; font-size: 60px; letter-spacing: -.04em; line-height: 1; }
+  .stats span { display: block; margin-top: 8px; font: 600 16px var(--mono); letter-spacing: .1em; color: var(--ink3); }
+  .stats .r { color: var(--rust); }
+
+  /* ---------- sheet 2: the commands */
+  h2 { margin-top: 34px; font-weight: 900; font-size: 76px; line-height: .95; letter-spacing: -.045em; }
+  h2 .hl { background: var(--rust); color: #fff; padding: 0 12px 6px; }
+  .lede { margin-top: 14px; font-size: 23px; line-height: 1.4; color: var(--ink3); max-width: 46em; }
+  .lede b { color: var(--ink); }
+  .steps { margin-top: 26px; display: flex; flex-direction: column; gap: 13px; }
+  .step { display: grid; grid-template-columns: 58px 1fr; gap: 16px; align-items: start; }
+  .num { width: 58px; height: 58px; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-weight: 900; font-size: 32px; }
+  .step.go .num { background: var(--rust); }
+  .what { font-weight: 800; font-size: 25px; letter-spacing: -.01em; }
+  .what span { font-weight: 400; color: var(--ink3); font-size: 20px; }
+  .cmd { margin-top: 6px; background: var(--term); color: #f2eada; font: 500 19.5px/1.45 var(--mono); padding: 10px 14px; border-left: 5px solid var(--live); white-space: pre-wrap; word-break: break-word; }
+  .cmd::before { content: "$ "; color: var(--rustlit); }
+  .step.go .cmd { border-left-color: var(--rust); }
+  .tips { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .tip { border: 3px solid var(--ink); background: var(--paper2); padding: 13px 16px; font-size: 18.5px; line-height: 1.38; }
+  .tip b { display: block; font: 600 15px var(--mono); letter-spacing: .12em; color: var(--rust); margin-bottom: 4px; }
+  .tip code { white-space: nowrap; font: 500 15px var(--mono); background: rgba(26,26,23,.08); padding: 0 4px; }
+  .tip.purple b { color: var(--idea); }
+</style>
+</head>
+<body>
+
+<!-- ======================= SHEET 1 ======================= -->
+<section class="sheet" id="s1">
+  <div class="top"><span class="sq"></span><span class="grow">AI FOR THE REST OF US</span><span class="pg">1 / 2</span></div>
+  <div class="rule"></div>
+
+  <span class="kicker"><b>SAVE $</b>&nbsp;·&nbsp;STOP PAYING FOR STORAGE TWICE</span>
+  <h1>Paying for<br>two clouds?<br><span class="hl">Drop one.</span></h1>
+
+  <div class="hero">
+    <div class="flow">
+      <div class="app out">Dropbox <small>CANCEL</small></div>
+      <div class="arrow">↓ EVERY FILE, COPIED ACROSS</div>
+      <div class="app in">Google Drive <small>ALREADY PAID FOR</small></div>
+      <p class="say">I had a <b>5 TB Google plan</b> and was <b>still paying Dropbox</b> every month. One free tool and Claude are moving it all, folder by folder. I haven't dragged a single file.</p>
+    </div>
+    <div class="photo">
+      <img src="../../../public/mrod-hero.jpg" alt="">
+      <div class="name"><b>Michael Rodriguez</b><span>DOING THIS ON MY MAC</span></div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div><b class="r">1.27 TB</b><span>MOVING, NO DRAGGING</span></div>
+    <div><b>6</b><span>COMMANDS. THAT'S IT.</span></div>
+    <div><b class="r">$0</b><span>FOR THE TOOL (RCLONE)</span></div>
+  </div>
+
+  <div class="foot"><span>AI-REST-OF-US.APP</span><span class="swipe">THE 6 COMMANDS →</span></div>
+</section>
+
+<!-- ======================= SHEET 2 ======================= -->
+<section class="sheet" id="s2">
+  <div class="top"><span class="sq"></span><span class="grow">AI FOR THE REST OF US</span><span class="pg">2 / 2</span></div>
+  <div class="rule"></div>
+
+  <h2>Dropbox → Drive<br>in <span class="hl">6 commands</span></h2>
+  <p class="lede">Type them in Mac Terminal, or <b>paste this sheet into Claude, ChatGPT or Claude Code</b> and let it drive. If something acts up, the AI is the easier way. It reads the error for you.</p>
+
+  <div class="steps">
+    <div class="step"><span class="num">1</span><div><div class="what">Install the free mover <span>(needs Homebrew)</span></div><div class="cmd">brew install rclone</div></div></div>
+    <div class="step"><span class="num">2</span><div><div class="what">Connect Dropbox <span>· your browser opens, click Allow</span></div><div class="cmd">rclone config create dropbox dropbox</div></div></div>
+    <div class="step"><span class="num">3</span><div><div class="what">Connect Google Drive <span>· same thing, click Allow</span></div><div class="cmd">rclone config create gdrive drive scope=drive</div></div></div>
+    <div class="step"><span class="num">4</span><div><div class="what">See how much you have</div><div class="cmd">rclone size dropbox:</div></div></div>
+    <div class="step"><span class="num">5</span><div><div class="what">Practice run <span>· copies nothing, shows what would happen</span></div><div class="cmd">rclone copy dropbox: gdrive:FROM_DROPBOX --dry-run</div></div></div>
+    <div class="step go"><span class="num">6</span><div><div class="what">The real copy <span>· run it again tomorrow if it stops</span></div><div class="cmd">caffeinate -i rclone copy dropbox: gdrive:FROM_DROPBOX \
+    -P --max-transfer 700G --cutoff-mode soft</div></div></div>
+  </div>
+
+  <div class="tips">
+    <div class="tip"><b>WHY 700G?</b>Google caps uploads at 750 GB a day. This stops cleanly just under it. Re-run step 6 the next day and it skips what's already there.</div>
+    <div class="tip"><b>KEEP IT AWAKE</b>Files go Dropbox → your Mac → Drive. <code>caffeinate</code> stops the Mac sleeping. Leave it plugged in: 1 TB+ can take 2–3 days.</div>
+    <div class="tip"><b>SKIP SECRETS</b>Got password or <code>.env</code> files in Dropbox? Add <code>--exclude ".env"</code> to steps 5 and 6.</div>
+    <div class="tip purple"><b>BEFORE YOU CANCEL</b>Prove it all arrived:<br><code>rclone check dropbox: gdrive:FROM_DROPBOX --one-way</code></div>
+  </div>
+
+  <div class="foot"><span>AI-REST-OF-US.APP</span><span>NOT SPONSORED · WORKS THE OTHER WAY TOO</span></div>
+</section>
+
+</body>
+</html>
