@@ -6,7 +6,7 @@ import { verify } from "@/lib/checklist/sign";
 import { allow, clientKey } from "@/lib/checklist/limit";
 
 const INBOX = process.env.CHECKLIST_INBOX || "support@coloradoappsco.com";
-const FROM = "MRod — coloradoappsai.com <noreply@coloradoappsco.com>";
+const FROM = "MRod — coloradoappsai.com <noreply@ai-rest-of-us.app>";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function client() {

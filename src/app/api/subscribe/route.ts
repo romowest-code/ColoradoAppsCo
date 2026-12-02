@@ -38,7 +38,7 @@ export async function POST(request: Request) {
 
   try {
     await client().emails.send({
-      from: "MRod <noreply@coloradoappsco.com>",
+      from: "MRod <noreply@ai-rest-of-us.app>",
       to: ["support@coloradoappsco.com"],
       replyTo: email,
       subject: `15-Hour Checklist request — ${email}`,

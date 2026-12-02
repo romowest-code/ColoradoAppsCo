@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     }
 
     await client().emails.send({
-      from: "Colorado Apps Co. <noreply@coloradoappsco.com>",
+      from: "Colorado Apps Co. <noreply@ai-rest-of-us.app>",
       to: ["support@coloradoappsco.com"],
       replyTo: email,
       subject: `New Project Inquiry from ${name} - ColoradoAppsCo.com`,

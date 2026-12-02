@@ -5,8 +5,8 @@ import { NextResponse } from "next/server";
 // different inbox.
 const INBOX = process.env.AUDIT_INBOX || "support@coloradoappsco.com";
 
-// The sender domain must be verified in Resend; coloradoappsco.com already is.
-const FROM = "MRod — coloradoappsai.com <noreply@coloradoappsco.com>";
+// The sender domain must be verified in Resend; ai-rest-of-us.app is.
+const FROM = "MRod — coloradoappsai.com <noreply@ai-rest-of-us.app>";
 
 // Built lazily: constructing Resend at module scope throws when the key is
 // absent, which breaks `next build` anywhere the secret isn't set.

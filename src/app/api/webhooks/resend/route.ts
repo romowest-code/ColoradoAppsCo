@@ -13,7 +13,7 @@ import { Resend } from "resend";
 
 const FROM =
   process.env.INBOUND_FORWARD_FROM ||
-  "AI for the Rest of Us <forward@coloradoappsco.com>";
+  "AI for the Rest of Us <forward@ai-rest-of-us.app>";
 
 export async function POST(request: Request) {
   const secret = process.env.RESEND_WEBHOOK_SECRET;
