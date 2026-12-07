@@ -49,6 +49,40 @@ const LATEST_VIDEO = {
   title: "I Copied My Business Accounts Into AI for My Year-End P&L",
 };
 
+// Newest first. Thumbnails are the Short's own title frame (1s in), saved to
+// public/shorts/ at 540x960. Add a new Short to the front and drop the last.
+const SHORTS = [
+  {
+    url: "https://www.youtube.com/shorts/orTzoVVeyvw",
+    thumb: "/shorts/light-bulb.jpg",
+    title: "AI picked my light bulb",
+    result: "One photo of the shelf. Right bulb, one trip.",
+  },
+  {
+    url: "https://www.youtube.com/shorts/89lvJ2LH82g",
+    thumb: "/shorts/grocery-70.jpg",
+    title: "AI did my Thanksgiving shopping",
+    result: "$70 cart, zero aisles.",
+  },
+  {
+    url: "https://www.youtube.com/shorts/3lNz3nVzcwo",
+    thumb: "/shorts/store-blocked.jpg",
+    title: "The store blocked my AI",
+    result: "So I switched to plan B: Instacart.",
+  },
+  {
+    url: "https://www.youtube.com/shorts/joJnlj0cleI",
+    thumb: "/shorts/free-meta-ai.jpg",
+    title: "Get Meta's free AI in 3 steps",
+    result: "Free. Logs in with Facebook.",
+  },
+];
+
+const FOLLOW = [
+  { name: "YOUTUBE", url: "https://www.youtube.com/@AIforRestofUswithMike" },
+  { name: "FACEBOOK", url: "https://www.facebook.com/61597163286619" },
+];
+
 const COMPANIES = [
   "Oracle / FatWire",
   "Sun Microsystems",
@@ -165,6 +199,72 @@ export default async function HomePage({
                   label={stat.label}
                 />
               </div>
+            ))}
+          </div>
+        </Wrap>
+      </section>
+
+      {/* ---------------------------------------------------- shorts */}
+      <section id="shorts" className="pb-[72px] scroll-mt-8">
+        <Wrap>
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <div>
+              <h2 className="font-head text-[34px] font-extrabold tracking-[-0.025em] mb-2">
+                Real tasks, 30 seconds each.
+              </h2>
+              <p className="text-[17px] text-ink-3 max-w-[40em]">
+                Everyday jobs I handed to AI, and what actually happened.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-label text-[11px] tracking-[0.12em] text-ink-3 mr-1">
+                FOLLOW
+              </span>
+              {FOLLOW.map((f) => (
+                <a
+                  key={f.name}
+                  href={f.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-label text-xs font-semibold tracking-[0.08em] text-ink no-underline border-2 border-ink bg-paper-2 px-3 py-2 shadow-[3px_3px_0_#1a1a17] hover:bg-orange hover:text-white transition-transform duration-75 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+                >
+                  {f.name} ↗
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+            {SHORTS.map((s) => (
+              <a
+                key={s.url}
+                href={s.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block min-w-0 no-underline transition-transform duration-75 active:translate-x-[2px] active:translate-y-[2px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange"
+              >
+                <div className="relative aspect-[9/16] border-2 border-ink shadow-[5px_5px_0_#1a1a17] overflow-hidden bg-panel">
+                  <Image
+                    src={s.thumb}
+                    alt={s.title}
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 260px"
+                    className="object-cover"
+                  />
+                  <span
+                    aria-hidden
+                    className="absolute right-2.5 bottom-2.5 w-11 h-11 flex items-center justify-center bg-orange text-white text-lg border-2 border-ink shadow-[3px_3px_0_#1a1a17] transition-transform group-hover:scale-110"
+                  >
+                    ▶
+                  </span>
+                </div>
+                <div className="mt-3.5 font-head text-[17px] leading-[1.2] font-bold tracking-[-0.01em] text-ink group-hover:text-orange">
+                  {s.title}
+                </div>
+                <div className="mt-1 text-[14px] leading-[1.45] text-ink-3">
+                  {s.result}
+                </div>
+              </a>
             ))}
           </div>
         </Wrap>
